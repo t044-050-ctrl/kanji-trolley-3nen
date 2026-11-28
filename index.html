@@ -2250,7 +2250,7 @@
             
             const now = new Date();
             datetimeDisplay.textContent = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-            finalScore.textContent = `もらったお金: ${money.toLocaleString()}円`;
+            finalScore.textContent = `しょう金: ${money.toLocaleString()}円`;
 
             endMessage.textContent = 'GAME OVER';
             endMessage.className = 'text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 text-shadow text-red-500 tracking-wider text-center whitespace-nowrap';
