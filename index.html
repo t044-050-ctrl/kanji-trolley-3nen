@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>漢字トロッコ</title>
+<title>漢字トロッコ３年</title>
+<meta property="og:title" content="漢字トロッコ３年">
+<meta property="og:description" content="【３年国語】漢字の正しい読みを選ぶ学習ゲームです。">
+<meta property="og:type" content="website">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,16 +129,16 @@
                  <div class="flex items-center gap-3 md:gap-4">
                     <button id="mute-button" class="text-3xl hover:scale-110 transition-transform p-1" aria-label="ミュート切替">🔊</button>
                     <div class="flex flex-col">
-                        <span id="stage-display" class="text-xs md:text-sm font-bold text-amber-300">ステージ 1 (1/10もん)</span>
+                        <span id="stage-display" class="text-xs md:text-sm font-bold text-amber-300">ステージ 1 (1/10問)</span>
                         <div class="flex items-baseline gap-1">
                             <span class="text-xs text-gray-300">のこり</span>
                             <span id="timer" class="text-4xl md:text-5xl font-black text-yellow-300 text-shadow">5</span>
-                            <span class="text-xs text-gray-300">びょう</span>
+                            <span class="text-xs text-gray-300">秒</span>
                         </div>
                     </div>
                 </div>
                 <div class="flex flex-col items-end">
-                    <div id="money-display" class="text-lg md:text-2xl font-black text-yellow-300 text-shadow">もち金: 0円</div>
+                    <div id="money-display" class="text-lg md:text-2xl font-black text-yellow-300 text-shadow">所持金: 0円</div>
                     <div id="wallet-breakdown" class="flex flex-wrap justify-end items-center gap-1 min-h-[28px] mt-1 max-w-[200px] md:max-w-xs"></div>
                 </div>
             </div>
@@ -159,7 +162,7 @@
 
         <!-- 正解フィードバックオーバーレイ -->
         <div id="correct-feedback" class="hidden absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
-            <p id="correct-feedback-text" class="text-8xl md:text-9xl font-black text-yellow-400 text-shadow">せいかい！</p>
+            <p id="correct-feedback-text" class="text-8xl md:text-9xl font-black text-yellow-400 text-shadow">正かい！</p>
             <div id="monkey-reward-badge" class="hidden mt-3 px-6 py-2 bg-orange-500 text-white text-2xl md:text-4xl font-black rounded-full border-4 border-yellow-300 shadow-2xl whitespace-nowrap">
                 🐵 ＋200円
             </div>
@@ -190,7 +193,7 @@
                  <p class="text-3xl md:text-4xl mb-6 text-orange-700 font-extrabold" style="font-family: 'Yusei Magic', sans-serif;">３年生</p>
                  
                  <div class="flex flex-col sm:flex-row items-center justify-center gap-2 mb-6">
-                    <label for="name-input" class="text-lg text-amber-900 font-bold whitespace-nowrap">なまえ：</label>
+                    <label for="name-input" class="text-lg text-amber-900 font-bold whitespace-nowrap">名前：</label>
                     <div class="flex items-center gap-2">
                         <input type="text" id="name-input" maxlength="12" placeholder="タップして入力" class="h-12 text-center text-xl font-bold rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-900 w-72 focus:outline-none focus:border-orange-500">
                         <span class="text-lg text-amber-900 font-bold whitespace-nowrap">さん</span>
@@ -240,7 +243,7 @@
                      </button>
                      <button type="button" id="key-backspace" class="h-12 bg-orange-200 hover:bg-orange-300 active:scale-95 text-orange-950 rounded-xl border-2 border-orange-300 border-b-4 flex flex-col items-center justify-center font-black shadow-sm">
                          <span class="text-sm leading-none">⌫</span>
-                         <span class="text-[9px] font-bold leading-none mt-0.5">1字けす</span>
+                         <span class="text-[9px] font-bold leading-none mt-0.5">1字消す</span>
                      </button>
 
                      <!-- 2行目 -->
@@ -257,7 +260,7 @@
                          <span class="sub-chars text-[9px] font-bold text-orange-600 leading-none mt-0.5">ひふへほ</span>
                      </button>
                      <button type="button" id="key-space" class="h-12 bg-amber-200 hover:bg-amber-300 active:scale-95 text-amber-900 rounded-xl border-2 border-amber-400 border-b-4 flex flex-col items-center justify-center font-black shadow-sm">
-                         <span class="text-xs leading-none">くうはく</span>
+                         <span class="text-xs leading-none">空白く</span>
                          <span class="text-[9px] font-bold leading-none mt-0.5">スペース</span>
                      </button>
 
@@ -316,10 +319,10 @@
                  
                  <div class="flex items-center justify-center gap-3 mb-6 bg-white/10 px-6 py-3 rounded-2xl">
                     <p id="final-score" class="text-2xl md:text-3xl font-black text-yellow-300"></p>
-                    <button id="screenshot-button" title="結果を画像で保存" class="text-2xl p-2 rounded-full bg-white/20 hover:bg-white/30 active:scale-90 transition-all">📸</button>
+                    <button id="screenshot-button" title="けっかを画ぞうでほぞん" class="text-2xl p-2 rounded-full bg-white/20 hover:bg-white/30 active:scale-90 transition-all">📸</button>
                  </div>
                  
-                 <div id="toast-msg" class="hidden text-sm text-green-400 font-bold mb-4">スクリーンショットを保存しました！</div>
+                 <div id="toast-msg" class="hidden text-sm text-green-400 font-bold mb-4">スクリーンショットをほぞんしました！</div>
 
                  <div id="gameover-buttons" class="flex flex-col gap-3 w-full max-w-md">
                     <button id="restart-button" class="w-full py-3 px-6 bg-green-600 text-white rounded-full text-lg sm:text-xl font-black hover:bg-green-500 transition-all duration-200 shadow-lg border-b-4 border-green-800 active:scale-95 whitespace-nowrap"></button>
@@ -499,7 +502,7 @@
             const nextChar = DAKUTEN_CYCLE[lastChar];
             if (nextChar) {
                 nameInput.value = val.slice(0, -1) + nextChar;
-                flickPreview.textContent = `変換: ${nextChar}`;
+                flickPreview.textContent = `へんかん: ${nextChar}`;
                 lastToggleKey = -1;
             }
         });
@@ -509,7 +512,7 @@
                 nameInput.value = nameInput.value.slice(0, -1);
             }
             lastToggleKey = -1;
-            flickPreview.textContent = '1字削除';
+            flickPreview.textContent = '1字消し';
         });
 
         keySpace.addEventListener('click', () => {
@@ -521,7 +524,7 @@
         keyClear.addEventListener('click', () => {
             nameInput.value = '';
             lastToggleKey = -1;
-            flickPreview.textContent = '全消去';
+            flickPreview.textContent = '全消し';
         });
 
         keyDone.addEventListener('click', () => {
@@ -1366,7 +1369,7 @@
                 progress: 0
             };
 
-            bonusFeedbackText.textContent = '🐵 さるがのった！しょう金2倍！';
+            bonusFeedbackText.textContent = '🐵 さるが乗った！しょう金2倍！';
             bonusFeedback.style.left = `${clientX}px`;
             bonusFeedback.style.top = `${clientY}px`;
             bonusFeedback.classList.remove('hidden', 'bonus-pop');
@@ -1412,7 +1415,7 @@
             };
 
             if (showToast) {
-                bonusFeedbackText.textContent = '🐵 5もんたっせい！さるは森へ帰った！';
+                bonusFeedbackText.textContent = '🐵 5問たっせい！さるは森へ！';
                 bonusFeedback.style.left = '50%';
                 bonusFeedback.style.top = '30%';
                 bonusFeedback.classList.remove('hidden', 'bonus-pop');
@@ -1846,7 +1849,7 @@
         }
 
         function updateMoneyUI() {
-            moneyDisplay.textContent = `もち金: ${money.toLocaleString()}円`;
+            moneyDisplay.textContent = `所持金: ${money.toLocaleString()}円`;
             walletBreakdown.innerHTML = '';
 
             let rem = money;
@@ -2257,7 +2260,7 @@
 
             if (gameOverCount === 1) {
                 // 1回目のゲームオーバー：無料・所持金そのまま復活
-                restartButton.textContent = 'ふっかつできるけど、どーする？';
+                restartButton.textContent = 'ふっ活できるけど、どーする？';
                 quitButton.textContent = 'やめとく';
                 quitButton.classList.remove('hidden');
                 restartButton.onclick = () => {
@@ -2265,7 +2268,7 @@
                 };
             } else if (money >= 1000) {
                 // 2回目以降のゲームオーバー（所持金1,000円以上）：1,000円課金して復活
-                restartButton.textContent = '1000円でふっかつできるけど、どーする？';
+                restartButton.textContent = '1000円でふっ活できるけど、どーする？';
                 quitButton.textContent = 'やめとく';
                 quitButton.classList.remove('hidden');
                 restartButton.onclick = () => {
@@ -2274,7 +2277,7 @@
                 };
             } else {
                 // 2回目以降のゲームオーバー（所持金1,000円未満）：最初から再挑戦
-                restartButton.textContent = 'もういちどちょうせんしよう';
+                restartButton.textContent = 'もう一度ちょうせんしよう';
                 quitButton.textContent = 'やめとく';
                 quitButton.classList.remove('hidden');
                 restartButton.onclick = () => startGame(false);
